@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Demo Store – Tracked Page</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', system-ui, sans-serif; background: #f8f9fa; color: #212529; }
+
+    header {
+      background: #1a1a2e;
+      color: white;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header h1 { font-size: 1.4rem; letter-spacing: 0.5px; }
+    nav a { color: #adb5bd; text-decoration: none; margin-left: 1.5rem; font-size: .9rem; }
+    nav a:hover { color: white; }
+
+    .hero {
+      background: linear-gradient(135deg, #16213e 0%, #0f3460 100%);
+      color: white;
+      text-align: center;
+      padding: 5rem 2rem;
+    }
+    .hero h2 { font-size: 2.5rem; margin-bottom: 1rem; }
+    .hero p  { font-size: 1.1rem; color: #adb5bd; margin-bottom: 2rem; }
+    .btn {
+      background: #e94560;
+      color: white;
+      border: none;
+      padding: .8rem 2rem;
+      border-radius: 6px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background .2s;
+      text-decoration: none;
+      display: inline-block;
+      margin: .3rem;
+    }
+    .btn:hover { background: #c73652; }
+    .btn-outline {
+      background: transparent;
+      border: 2px solid #e94560;
+      color: #e94560;
+    }
+    .btn-outline:hover { background: #e94560; color: white; }
+
+    .products {
+      max-width: 1100px;
+      margin: 3rem auto;
+      padding: 0 1.5rem;
+    }
+    .products h3 { font-size: 1.5rem; margin-bottom: 1.5rem; color: #1a1a2e; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1.5rem;
+    }
+    .card {
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,.08);
+      cursor: pointer;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 8px 20px rgba(0,0,0,.12); }
+    .card-img {
+      height: 160px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.5rem;
+    }
+    .card-body { padding: 1rem; }
+    .card-title { font-weight: 600; margin-bottom: .3rem; }
+    .card-price { color: #e94560; font-size: 1.1rem; font-weight: 700; }
+    .card-body button {
+      width: 100%;
+      margin-top: .8rem;
+      padding: .5rem;
+      background: #1a1a2e;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: .85rem;
+    }
+    .card-body button:hover { background: #0f3460; }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: #6c757d;
+      font-size: .85rem;
+      border-top: 1px solid #dee2e6;
+      margin-top: 3rem;
+    }
+
+    #tracker-status {
+      position: fixed;
+      bottom: 1rem;
+      right: 1rem;
+      background: rgba(26, 26, 46, .9);
+      color: #0f0;
+      font-size: .75rem;
+      font-family: monospace;
+      padding: .5rem .8rem;
+      border-radius: 6px;
+      z-index: 999;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🛍 DemoShop</h1>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#">Products</a>
+    <a href="#">About</a>
+    <a href="#">Contact</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <h2>Summer Sale – Up to 50% Off</h2>
+  <p>Explore our curated collection. All clicks & views are tracked for analytics.</p>
+  <a href="#products" class="btn">Shop Now</a>
+  <a href="#" class="btn btn-outline">Learn More</a>
+</div>
+
+<div class="products" id="products">
+  <h3>Featured Products</h3>
+  <div class="grid">
+    <div class="card">
+      <div class="card-img" style="background:#fff3e0">🎧</div>
+      <div class="card-body">
+        <div class="card-title">Wireless Headphones</div>
+        <div class="card-price">$79.99</div>
+        <button onclick="addCart('Headphones')">Add to Cart</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-img" style="background:#e8f5e9">⌚</div>
+      <div class="card-body">
+        <div class="card-title">Smart Watch</div>
+        <div class="card-price">$199.00</div>
+        <button onclick="addCart('Smart Watch')">Add to Cart</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-img" style="background:#e3f2fd">📱</div>
+      <div class="card-body">
+        <div class="card-title">Phone Stand</div>
+        <div class="card-price">$24.99</div>
+        <button onclick="addCart('Phone Stand')">Add to Cart</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-img" style="background:#fce4ec">💡</div>
+      <div class="card-body">
+        <div class="card-title">LED Desk Lamp</div>
+        <div class="card-price">$49.50</div>
+        <button onclick="addCart('LED Lamp')">Add to Cart</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-img" style="background:#f3e5f5">🖱</div>
+      <div class="card-body">
+        <div class="card-title">Ergonomic Mouse</div>
+        <div class="card-price">$34.00</div>
+        <button onclick="addCart('Mouse')">Add to Cart</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-img" style="background:#e8eaf6">⌨️</div>
+      <div class="card-body">
+        <div class="card-title">Mechanical Keyboard</div>
+        <div class="card-price">$119.00</div>
+        <button onclick="addCart('Keyboard')">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>This page is instrumented with the CausalFunnel tracker. Open the Analytics Dashboard to see live data.</p>
+</footer>
+
+<div id="tracker-status">● Tracker active</div>
+
+<!-- Inject tracker -->
+<script src="../tracker/tracker.js" data-api="http://localhost:4000/api/events"></script>
+<script>
+  function addCart(item) {
+    alert(item + ' added to cart!');
+    // The click is auto-tracked by tracker.js
+  }
+
+  // Update status widget
+  setInterval(() => {
+    const t = window.__cfTracker;
+    if (t) {
+      document.getElementById('tracker-status').textContent =
+        '● Tracker | session: ' + t.sessionId.slice(0, 14) + '… | queue: ' + t.queue.length;
+    }
+  }, 1000);
+</script>
+</body>
+</html>
